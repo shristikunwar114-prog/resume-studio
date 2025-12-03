@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #fafafa;
+  --fg: #18181b;
+  --muted: #525252;
+  --card: #ffffff;
+  --border: #e5e5e5;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #fafafa;
+  color: var(--fg);
+  overflow: hidden;
+}
+
+/* App-wide scrollbar */
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover { background: rgba(0, 0, 0, 0.2); }
+
+/* Solid white card — used for the theme dropdown. */
+.glass {
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.12);
+}
+
+/* Underline-style form field (avoids the typical stacked-input look). */
+.field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.25rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid #e5e5e5;
+  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+.field:hover { border-bottom-color: #d4d4d8; }
+.field:focus-within {
+  background: rgba(0, 0, 0, 0.015);
+  border-bottom-color: #18181b;
+}
+.field .icon { color: #a3a3a3; flex-shrink: 0; }
+.field:focus-within .icon { color: #18181b; }
+.field input, .field textarea, .field select {
+  flex: 1;
+  background: transparent;
+  outline: none;
+  border: none;
+  color: #18181b;
+  font-size: 0.95rem;
+  padding: 0;
+  min-width: 0;
+}
+.field textarea { resize: vertical; min-height: 4.5rem; }
+.field input::placeholder, .field textarea::placeholder { color: #a3a3a3; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: #f5f5f5;
+  border: 1px solid #e5e5e5;
+  font-size: 0.82rem;
+  white-space: nowrap;
+  color: #18181b;
+}
+.pill-accent {
+  background: #18181b;
+  color: #ffffff;
+  border-color: #18181b;
+}
+
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.5rem;
+  color: #525252;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.nav-item:hover { background: #f5f5f5; color: #18181b; }
+.nav-item.active {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: -0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 18px;
+  border-radius: 999px;
+  background: #18181b;
+}
+
+/* ---------- Resume preview page (the "paper") ---------- */
+.resume-page {
+  width: 794px; /* ~ A4 width at 96dpi */
+  min-height: 1123px;
+  background: #ffffff;
+  color: #111827;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px -8px rgba(0, 0, 0, 0.10);
+  overflow: hidden;
+  position: relative;
+  font-family: 'Inter', sans-serif;
+}
+
+.resume-page, .resume-page * {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Theme tokens — Modern (default) */
+.theme-modern {
+  --p-font: 'Inter', sans-serif;
+  --p-accent: #334155;
+  --p-accent-2: #334155;
+  --p-ink: #0f172a;
+  --p-muted: #475569;
+  --p-soft: #f8fafc;
+  --p-line: #e2e8f0;
+}
+.theme-classic {
+  --p-font: 'Georgia', 'Times New Roman', Times, serif;
+  --p-accent: #1e3a8a;
+  --p-accent-2: #1e3a8a;
+  --p-ink: #1f2937;
+  --p-muted: #4b5563;
+  --p-soft: #f9fafb;
+  --p-line: #d1d5db;
+}
+.theme-minimal {
+  --p-font: 'JetBrains Mono', ui-monospace, monospace;
+  --p-accent: #18181b;
+  --p-accent-2: #18181b;
+  --p-ink: #18181b;
+  --p-muted: #737373;
+  --p-soft: #ffffff;
+  --p-line: #e5e5e5;
+}
+.theme-bold {
+  --p-font: 'Plus Jakarta Sans', sans-serif;
+  --p-accent: #0f172a;
+  --p-accent-2: #0f172a;
+  --p-ink: #0b0f1d;
+  --p-muted: #475569;
+  --p-soft: #fafafa;
+  --p-line: #d4d4d8;
+}
+.theme-elegant {
+  --p-font: 'Playfair Display', serif;
+  --p-accent: #a8825a;
+  --p-accent-2: #b48654;
+  --p-ink: #1c1917;
+  --p-muted: #57534e;
+  --p-soft: #fdfaf3;
+  --p-line: #e7d9c4;
+}
+.resume-page,
+.resume-page * {
+  font-family: var(--p-font);
+}
