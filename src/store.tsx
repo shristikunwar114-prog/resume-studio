@@ -9,7 +9,6 @@ import {
   type ReactNode,
 } from 'react';
 import type {
-  Achievement,
   Certification,
   Education,
   Experience,
@@ -196,7 +195,7 @@ type Store = {
   dispatch: React.Dispatch<Action>;
   active: string;
   setActive: (id: string) => void;
-  scrollContainerRef: React.RefObject<HTMLDivElement>;
+  scrollContainerRef: React.RefObject<HTMLDivElement | null>;
   saveState: 'idle' | 'saving' | 'saved';
 };
 
@@ -206,7 +205,7 @@ export function ResumeProvider({ children }: { children: ReactNode }) {
   const [resume, dispatch] = useReducer(reducer, defaultResume);
   const [active, setActive] = useState('personal');
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved'>('idle');
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const saveTimer = useRef<number | null>(null);
   const lastSavedRef = useRef<string | null>(null);
 

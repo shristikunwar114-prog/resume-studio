@@ -163,7 +163,7 @@ type BulletListProps = {
   placeholder?: string;
   icon?: LucideIcon;
 };
-export function BulletList({ value, onChange, placeholder, icon: Icon }: BulletListProps) {
+export function BulletList({ value, onChange, placeholder }: BulletListProps) {
   return (
     <div className="space-y-2">
       {value.map((b, i) => (

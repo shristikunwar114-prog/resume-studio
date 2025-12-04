@@ -10,7 +10,7 @@ export function ModernTheme({ data }: Props) {
   return (
     <div style={{ color: 'var(--p-ink)' }} className="grid grid-cols-[280px_1fr] min-h-[1123px]">
       <ThemeShared.Sidebar>
-        <ThemeShared.Photo src={p.photo} rounded="full" />
+        <ThemeShared.Photo src={p.photo} rounded="rounded-full" />
         <ThemeShared.SidebarBlock title="Contact">
           <ThemeShared.IconRow icon={Mail}>{p.email}</ThemeShared.IconRow>
           <ThemeShared.IconRow icon={Phone}>{p.phone}</ThemeShared.IconRow>

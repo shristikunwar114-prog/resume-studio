@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Maximize2, Minus, Plus, Printer } from 'lucide-react';
-import { THEMES } from '../data';
-import { useResume } from '../store';
-import { Resume } from './preview/Resume';
+import { THEMES } from '../../data';
+import { useResume } from '../../store';
+import { Resume } from './Resume';
 
 export function PreviewPanel() {
   const { resume } = useResume();
@@ -31,7 +31,8 @@ export function PreviewPanel() {
     setZoom(0.78);
   }, [resume.theme]);
 
-  const activeTheme = THEMES.find((t) => t.id === resume.theme) ?? THEMES[0];
+  const activeTheme =
+    THEMES.find((t: (typeof THEMES)[number]) => t.id === resume.theme) ?? THEMES[0];
 
   return (
     <aside className="hidden lg:flex flex-col w-[560px] xl:w-[600px] flex-shrink-0 border-l border-white/5 bg-black/25 backdrop-blur-md">

@@ -43,9 +43,7 @@ export async function downloadPdf(name: string) {
           unit: 'mm',
           format: 'a4',
           orientation: 'portrait',
-          compress: true,
         },
-        pagebreak: { mode: ['css', 'legacy'] },
       })
       .from(clone)
       .save();
